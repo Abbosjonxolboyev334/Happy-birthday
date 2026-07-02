@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tug'ilgan kuningiz bilan! 🎁</title>
+  <!-- SEO & Premium Presentation Meta Tags -->
+  <meta name="description" content="A special birthday surprise made with love.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Audio Player (hidden, controlled via floating UI) -->
+  <audio id="bg-music" src="music/jeffip97music_Birthday_Song_Piano_cover_Happy_birthday_to_me.mp3" loop></audio>
+
+  <!-- Global Particle Canvas for Stars, Fireworks, Confetti, and Floating Hearts -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Floating Audio Control -->
+  <button id="music-toggle" class="glass-btn audio-btn" aria-label="Toggle Music">
+    <span class="music-icon">🔊</span>
+    <span class="music-text">Musiqa</span>
+  </button>
+
+  <!-- 1. LOADING SCREEN -->
+  <div id="loader" class="loader-screen">
+    <div class="loader-content">
+      <div class="loader-circle">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" class="bg-ring"></circle>
+          <circle cx="50" cy="50" r="45" class="progress-ring" id="progress-bar"></circle>
+        </svg>
+        <span class="loader-pct" id="loader-pct">0%</span>
+      </div>
+      <h1 class="loader-title">Sovg'angiz tayyorlanmoqda...</h1>
+      <p class="loader-subtitle">Ajoyib xotiralar yig'ilmoqda</p>
+      <button id="enter-btn" class="glow-btn hidden-element" style="margin-top: 2rem;">
+        <span class="btn-content">Boshlash ✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CINEMATIC EXPERIENCE -->
+  <main id="experience" class="hidden">
+
+    <!-- 2. INTRO SECTION -->
+    <section id="section-intro" class="section active">
+      <div class="intro-container">
+        <div class="intro-text-wrapper">
+          <h2 id="intro-text-1" class="typing-text"></h2>
+          <h2 id="intro-text-2" class="typing-text hidden-text"></h2>
+        </div>
+        <div id="gift-button-container" class="button-wrapper hidden-element">
+          <button id="open-gift-btn" class="glow-btn">
+            <span class="btn-content">🎁 Sovg'ani ochish</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GIFT BOX SCREEN -->
+    <section id="section-gift" class="section">
+      <div class="gift-container">
+        <div class="gift-box-wrapper" id="gift-box-wrapper">
+          <!-- 3D Gift Box -->
+          <div class="gift-box" id="interactive-gift">
+            <div class="gift-lid">
+              <div class="lid-top"></div>
+              <div class="lid-left"></div>
+              <div class="lid-right"></div>
+              <div class="lid-front"></div>
+              <div class="lid-back"></div>
+              <div class="ribbon-cross-lid"></div>
+            </div>
+            <div class="gift-body">
+              <div class="body-front"></div>
+              <div class="body-back"></div>
+              <div class="body-left"></div>
+              <div class="body-right"></div>
+              <div class="body-bottom"></div>
+              <div class="body-top"></div>
+              <div class="ribbon-cross-body"></div>
+            </div>
+            <div class="gift-shadow"></div>
+          </div>
+        </div>
+        <div class="gift-hint">Sovg'ani ochish uchun qutini bosing</div>
+      </div>
+    </section>
+
+    <!-- 4. PHOTO GALLERY SECTION -->
+    <section id="section-gallery" class="section">
+      <div class="gallery-container">
+        <header class="section-header">
+          <span class="eyebrow">Xotiralar bo'ylab sayohat</span>
+          <h2 class="section-title text-gradient">Eng ajoyib lahzalar</h2>
+        </header>
+
+        <!-- Cover-Flow 3D Slider Container -->
+        <div class="slider-wrapper">
+          <button class="slider-btn prev-btn" id="prev-slide" aria-label="Previous Photo">
+            <svg viewBox="0 0 24 24">
+              <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+            </svg>
+          </button>
+
+          <div class="slider-track" id="gallery-track">
+            <!-- Dynamic cards will be injected by script.js -->
+          </div>
+
+          <button class="slider-btn next-btn" id="next-slide" aria-label="Next Photo">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="slider-footer">
+          <div class="slider-counter" id="gallery-counter">1 / 5</div>
+          <div class="slider-dots" id="gallery-dots">
+            <!-- Dynamic dots will be injected by script.js -->
+          </div>
+          <button id="gallery-continue-btn" class="glow-btn small-btn">
+            <span class="btn-content">Davom etish ➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THE LETTER SECTION -->
+    <section id="section-letter" class="section">
+      <div class="letter-container">
+        <header class="section-header">
+          <span class="eyebrow">Chin qalbimdan</span>
+          <h2 class="section-title text-gradient">Siz uchun maktub</h2>
+        </header>
+
+        <!-- 3D Envelope Container -->
+        <div class="envelope-wrapper" id="envelope-wrapper">
+          <div class="envelope" id="interactive-envelope">
+            <div class="envelope-back"></div>
+            <!-- Letter Sheet (Slides out) -->
+            <div class="envelope-paper" id="envelope-paper">
+              <div class="letter-content" id="letter-text-body">
+                <!-- Typewriter text goes here -->
+              </div>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap" id="envelope-flap"></div>
+          </div>
+        </div>
+
+        <div class="envelope-hint" id="envelope-hint">Maktubni o'qish uchun konvertni bosing</div>
+
+        <button id="letter-continue-btn" class="glow-btn small-btn hidden-element">
+          <span class="btn-content">O'qish va davom etish ➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. BIRTHDAY CAKE SECTION -->
+    <section id="section-cake" class="section">
+      <div class="cake-container">
+        <header class="section-header">
+          <span class="eyebrow">Tilak bildir</span>
+          <h2 class="section-title text-gradient">Shamlarni bos</h2>
+        </header>
+
+        <!-- CSS Birthday Cake -->
+        <div class="cake-wrapper">
+          <div class="cake">
+            <div class="cake-layer cake-layer-bottom"></div>
+            <div class="cake-layer cake-layer-middle"></div>
+            <div class="cake-layer cake-layer-top"></div>
+            <div class="cake-frosting"></div>
+
+            <!-- Candles Container -->
+            <div class="candles-wrapper" id="candles-container">
+              <!-- Dynamically generated candles will go here -->
+            </div>
+          </div>
+          <div class="cake-stand"></div>
+        </div>
+
+        <div class="cake-hint" id="cake-hint">O'chirish uchun har bir sham olovini bosing</div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL SURPRISE SECTION -->
+    <section id="section-final" class="section">
+      <div class="final-container">
+
+        <!-- Polaroid Heart Canvas / Container -->
+        <div class="heart-container" id="heart-container">
+          <!-- Polaroid cards will be dynamically placed and animated into a heart shape -->
+        </div>
+
+        <div class="greeting-wrapper hidden-element" id="greeting-wrapper">
+          <h1 class="greeting-title" id="final-birthday-name">Tug'ilgan kuning bilan!</h1>
+          <p class="greeting-subtitle">Ushbu mo'jaz sovg'ani maxsus sen uchun tayyorladim ❤️</p>
+          <button id="restart-btn" class="glass-btn restart-btn">
+            <span>✨ Qaytadan ko'rish</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
